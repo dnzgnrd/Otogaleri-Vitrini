@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eef1f5;
+  --card: #fff;
+  --ink: #0e1b2c;
+  --muted: #5b6b7f;
+  --line: #d5dbe4;
+  --red: #e5383b;
+  --amb: #ffb703;
+  --navy: #0e1b2c;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0a121d;
+    --card: #111f31;
+    --ink: #eaf0f7;
+    --muted: #9fb0c4;
+    --line: #22344b;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a121d;
+  --card: #111f31;
+  --ink: #eaf0f7;
+  --muted: #9fb0c4;
+  --line: #22344b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Barlow, system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amb);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.btn {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(229, 56, 59, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+.btn.ghost:hover {
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.btn.wa {
+  background: #1fa855;
+}
+
+.btn.sm {
+  padding: 0.45rem 0.9rem;
+  min-height: 40px;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.chip {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+  min-height: 38px;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.car-pic {
+  background: linear-gradient(180deg, #dce6f2, #f3f6fa);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .car-pic {
+    background: linear-gradient(180deg, #1b3150, #13243b);
+  }
+}
+
+:root[data-theme='dark'] .car-pic {
+  background: linear-gradient(180deg, #1b3150, #13243b);
+}
+
+.road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: #0a1320;
+  border-top: 3px solid #2a3c55;
+}
+
+.road::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffb703 0 34px,
+    transparent 34px 68px
+  );
+  animation: lane 1.2s linear infinite;
+}
+
+@keyframes lane {
+  to {
+    background-position: -68px 0;
+  }
+}
+
+.heroCar {
+  animation: drive 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -8px;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-120%);
+  }
+}
+
+.wh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bar-cmp {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 160%);
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  z-index: 40;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+  width: max-content;
+  max-width: calc(100% - 1.4rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bar-cmp.show {
+  transform: translate(-50%, 0);
+}
+
+.mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: none;
+  gap: 0.6rem;
+  padding: 0.75rem max(0.75rem, env(safe-area-inset-left))
+    calc(0.75rem + env(safe-area-inset-bottom, 0px))
+    max(0.75rem, env(safe-area-inset-right));
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 767px) {
+  .mobile-cta {
+    display: flex;
+  }
+  .mobile-cta .btn {
+    flex: 1;
+  }
+  .detail-pad-mobile {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.logo-puff {
+  fill: #c9d6e6;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: logo-puff 2.2s ease-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes logo-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-9px, -9px) scale(1.9);
+  }
+}
+
+.logo-car {
+  animation: logo-idle 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes logo-idle {
+  to {
+    transform: translateY(0.35px);
+  }
+}
+
+a.logo-link:hover .logo-puff,
+a.logo-link:focus-visible .logo-puff {
+  animation-duration: 1.1s;
+}
+
+a.logo-link:hover .logo-car,
+a.logo-link:focus-visible .logo-car {
+  animation-duration: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .logo-puff,
+  .logo-car {
+    animation: none !important;
+  }
+
+  .logo-puff {
+    opacity: 0.55 !important;
+  }
+}
